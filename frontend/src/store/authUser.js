@@ -9,7 +9,9 @@ export const useAuthStore = create((set) => ({
 	isCheckingAuth: true,
 	isLoggingOut: false,
 	isLoggingIn: false,
+	isGoogleLoggingIn: false,
 	isUpdatingProfile: false,
+	isUploadingAvatar: false,
 	signup: async (credentials) => {
 		set({ isSigningUp: true });
 		try {
@@ -31,6 +33,18 @@ export const useAuthStore = create((set) => ({
 		} catch (error) {
 			set({ isLoggingIn: false, user: null });
 			toast.error(error.response?.data?.message || "Login failed");
+		}
+	},
+	googleLogin: async (credential) => {
+		set({ isGoogleLoggingIn: true });
+		try {
+			const response = await axios.post("/api/v1/auth/google", { credential });
+			set({ user: response.data.user, isGoogleLoggingIn: false });
+			useWatchlistStore.setState({ watchlist: response.data.user?.watchlist || [] });
+			toast.success("Signed in with Google");
+		} catch (error) {
+			set({ isGoogleLoggingIn: false, user: null });
+			toast.error(error.response?.data?.message || "Google sign-in failed");
 		}
 	},
 	logout: async () => {
@@ -66,6 +80,23 @@ export const useAuthStore = create((set) => ({
 			set({ isUpdatingProfile: false });
 			toast.error(error.response?.data?.message || "Failed to update profile");
 			return false;
+		}
+	},
+	uploadAvatar: async (file) => {
+		set({ isUploadingAvatar: true });
+		try {
+			const formData = new FormData();
+			formData.append("avatar", file);
+			const response = await axios.post("/api/v1/auth/profile/avatar", formData, {
+				headers: { "Content-Type": "multipart/form-data" },
+			});
+			set({ user: response.data.user, isUploadingAvatar: false });
+			toast.success("Profile photo uploaded");
+			return response.data.user.image;
+		} catch (error) {
+			set({ isUploadingAvatar: false });
+			toast.error(error.response?.data?.message || "Failed to upload photo");
+			return null;
 		}
 	},
 }));

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/authUser";
+import GoogleAuthButton from "../components/GoogleAuthButton";
 
 const LoginPage = () => {
 	const [email, setEmail] = useState("");
@@ -63,6 +64,7 @@ const LoginPage = () => {
 							{isLoggingIn ? "Loading..." : "Login"}
 						</button>
 					</form>
+					<GoogleAuthButton />
 					<div className='text-center text-gray-400'>
 						Don't have an account?{" "}
 						<Link to={"/signup"} className='text-red-500 hover:underline'>

@@ -41,7 +41,12 @@ const Navbar = () => {
 					<Search className='size-6 cursor-pointer' />
 				</Link>
 				<Link to='/profile' title='Profile Settings'>
-					<img src={user?.image || "/avatar1.png"} alt='Avatar' className='h-8 rounded cursor-pointer' />
+					<img
+						src={user?.image || "/avatar1.png"}
+						alt='Avatar'
+						referrerPolicy='no-referrer'
+						className='h-8 w-8 rounded object-cover cursor-pointer'
+					/>
 				</Link>
 				<LogOut className='size-6 cursor-pointer' onClick={logout} />
 				<div className='sm:hidden'>

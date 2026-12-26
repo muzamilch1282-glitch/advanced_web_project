@@ -415,6 +415,7 @@ const WatchPage = () => {
 										<img
 											src={review.userImage || "/avatar1.png"}
 											alt={review.username}
+											referrerPolicy='no-referrer'
 											className='size-10 rounded object-cover'
 										/>
 										<div>
