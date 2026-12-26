@@ -11,13 +11,13 @@ const GoogleAuthButton = () => {
 	return (
 		<div className='space-y-4'>
 			<div className='flex items-center gap-3'>
-				<div className='h-px flex-1 bg-gray-700' />
-				<span className='text-xs uppercase text-gray-400'>or</span>
-				<div className='h-px flex-1 bg-gray-700' />
+				<div className='h-px flex-1 bg-gray-600' />
+				<span className='text-xs uppercase tracking-wider text-gray-300'>or</span>
+				<div className='h-px flex-1 bg-gray-600' />
 			</div>
 
 			{hasGoogleClientId ? (
-				<div className='flex justify-center'>
+				<div className='w-full flex justify-center overflow-hidden rounded-md'>
 					<GoogleLogin
 						onSuccess={(credentialResponse) => {
 							if (credentialResponse?.credential) {
@@ -27,8 +27,10 @@ const GoogleAuthButton = () => {
 							}
 						}}
 						onError={() => toast.error("Google Sign-In failed")}
-						theme='filled_black'
+						theme='outline'
 						size='large'
+						shape='rectangular'
+						width='382'
 						text='continue_with'
 					/>
 				</div>
